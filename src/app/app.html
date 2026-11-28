@@ -1,0 +1,31 @@
+<div id="Gallery" class="py-5">
+    <div class="container">
+        <div class="row row-gap-4">
+            <ng-container *ngFor="let img of images; index as i">
+                <div class="col-lg-4">
+                    <div class="item rounded-3 overflow-hidden">
+                        <img src="assets/ex4_images/{{img}}" [attr.data-index]="i" #currentImg class="img-fluid" alt="">
+                        <div class="layout d-flex justify-content-center align-items-center">
+                            <i class="fa-regular fa-square-plus" (click)="openPopup(popup, popupImg, currentImg)"></i>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>
+
+<div class="popup position-fixed top-0 start-0 w-100 h-100 justify-content-center align-items-center" #popup (click)="closePopup(popup)">
+    <div class="box rounded-3 overflow-hidden position-relative" (click)="stop($event)">
+        <img src="assets/ex4_images/1.jpg" class="img-fluid" #popupImg alt="">
+        <i class="fa-solid fa-xmark exit" (click)="closePopup(popup)"></i>
+        <i class="fa-solid fa-angle-left prev" (click)="prevImg()"></i>
+        <i class="fa-solid fa-angle-right next" (click)="nextImg()"></i>
+        <ul
+            class="list-unstyled d-flex justify-content-center align-items-center position-absolute bottom-0 start-50 column-gap-2">
+            <ng-container *ngFor="let img of images; index as i">
+                <li class="{{currentImgIndex == i ? 'active' : ''}}" (click)="changeImg(i)">{{i + 1}}</li>
+            </ng-container>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+#Gallery {
+    .item {
+        width: 250px;
+        position: relative;
+        
+        .layout {
+            width: 100%;
+            height: 100%;
+            background-color: rgba($color: #000000, $alpha: .5);
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition-duration: .5s;
+
+            i {
+                font-size: 25px;
+                color: #fff;
+                cursor: pointer;
+                transition-duration: .5s;
+
+                &:hover {
+                    transform: rotate(180deg);
+                    color: var(--bs-warning);
+                }
+            }
+        }
+
+        &:hover {
+            .layout {
+                opacity: 1;
+            }
+    }
+    }
+}
+
+.popup {
+    backdrop-filter: blur(10px);
+    display: none;
+    opacity: 0;
+    transition-duration: .5s;
+
+    &.active {
+        display: flex;
+    }
+
+    &.show {
+        opacity: 1;
+    }
+
+    img {
+        width: 400px;
+    }
+
+    i {
+        position: absolute;
+
+        background-image: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+        color: var(--bs-yellow);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+
+        &.exit {
+            top: 20px;
+            right: 20px;
+        }
+
+        &.prev {
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+        }
+
+        &.next {
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+    }
+
+    ul {
+        transform: translateX(-50%);
+        
+        li {
+            background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+            color: var(--bs-yellow);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+
+            &.active {
+                background: #fff;
+            }
+        }
+    }
+
+}
